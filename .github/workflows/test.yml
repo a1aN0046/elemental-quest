@@ -1,0 +1,20 @@
+name: C tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: make quest test
+      - name: Play through the terminal demo
+        run: |
+          # Cycling through the six answers six times covers any trial order.
+          { echo 0; for i in {1..6}; do seq 1 6; done; echo q; } | ./quest > session.txt
+          grep -F 'Spell not recognized.' session.txt
+          grep -F 'VICTORY!' session.txt
+          test "$(grep -c 'Trial 1 / 6' session.txt)" -ge 3
+          awk '/VICTORY!/ {won=1} won && /Trial 1 \/ 6/ {restarted=1} END {exit !restarted}' session.txt

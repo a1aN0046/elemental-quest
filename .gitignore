@@ -1,0 +1,12 @@
+/quest
+/quest-tests
+*.exe
+*.o
+*.elf
+*.map
+*.d
+*.su
+*.cyclo
+Debug/
+Release/
+.DS_Store
